@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaleemLine | Offline Voice AI Tutor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Lora:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #5F8670; /* Muted Forest */
+            --primary-dark: #446151; /* Darker Forest for Glow */
+            --secondary: #B88E2F; /* Warm Gold */
+            --bg: #FBF9F4; 
+            --glass: rgba(255, 255, 255, 0.7);
+            --text: #3A3A3A;
+            --shadow: 0 12px 40px rgba(0,0,0,0.06);
+            --radius: 30px;
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+        body { margin: 0; font-family: 'Quicksand', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+        /* HEADER */
+        nav {
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            z-index: 2000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo { font-family: 'Lora', serif; font-size: 1.8rem; color: var(--primary); font-weight: 700; }
+        nav a { text-decoration: none; color: var(--text); font-weight: 600; margin-left: 25px; transition: 0.3s; }
+        nav a:hover { color: var(--primary); }
+
+        /* HERO */
+        .hero {
+            padding: 100px 8% 80px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 { font-family: 'Lora', serif; font-size: 3.5rem; color: var(--primary); margin-bottom: 20px; }
+        .hero p { font-size: 1.3rem; max-width: 750px; margin: 0 auto 30px; opacity: 0.8; }
+
+        /* STATS BAR */
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: white;
+            padding: 20px 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(95, 134, 112, 0.1);
+        }
+
+        .stat-number { display: block; font-size: 2.2rem; font-weight: 700; color: var(--secondary); }
+        .stat-label { font-size: 0.9rem; font-weight: 600; color: var(--primary); }
+
+        .waveform {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            height: 40px;
+            margin-top: 40px;
+        }
+
+        .bar {
+            width: 6px;
+            height: 15px;
+            background: var(--primary);
+            border-radius: 10px;
+            animation: bounce 1.2s infinite ease-in-out;
+        }
+        .bar:nth-child(2) { animation-delay: 0.2s; }
+        .bar:nth-child(3) { animation-delay: 0.4s; }
+        .bar:nth-child(4) { animation-delay: 0.6s; }
+
+        @keyframes bounce {
+            0%, 100% { height: 15px; }
+            50% { height: 40px; }
+        }
+
+        /* SECTIONS */
+        .section { padding: 80px 8%; }
+        h2 { font-family: 'Lora', serif; font-size: 2.5rem; text-align: center; color: var(--primary); margin-bottom: 50px; }
+
+        /* FSM BOX - NO MOVEMENT, DARKER GLOW */
+        .fsm-container {
+            background: white;
+            padding: 50px;
+            border-radius: 40px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .state-node { cursor: pointer; }
+        .state-node circle { transition: background-color 0.3s, fill 0.3s; }
+        .state-node text { transition: 0.3s; pointer-events: none; }
+        
+        /* Just changes the color to a darker green on hover */
+        .state-node:hover circle { fill: var(--primary-dark); }
+        .state-node:hover text { fill: white; }
+
+        /* CARDS & LINKS */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: 0.4s ease;
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.02);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .card:hover { transform: translateY(-10px); }
+        .card h3 { color: var(--secondary); font-size: 1.4rem; margin-top: 0; }
+        .card-link { color: var(--primary); font-weight: 700; text-decoration: underline; }
+
+        /* WORKFLOW */
+        .workflow {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .step { text-align: center; width: 180px; }
+        .step-icon {
+            width: 70px; height: 70px;
+            background: white; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 15px; box-shadow: var(--shadow); font-size: 1.8rem;
+        }
+
+        /* TEAM */
+        .team-section {
+            display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;
+        }
+
+        .member-card {
+            background: var(--primary);
+            color: white;
+            padding: 25px 50px;
+            border-radius: 100px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        footer { background: var(--primary); color: white; padding: 60px 8%; text-align: center; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .team-section { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">TaleemLine</div>
+    <div>
+        <a href="#logic">The Logic</a>
+        <a href="#tech">Our Stack</a>
+        <a href="#links">Resources</a>
+        <a href="#team">Team</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>Education via Conversation</h1>
+    <p>Empowering children in remote regions with a formal FSM-driven, offline voice assistant designed for Grade 1-12 learning.</p>
+    
+    <div class="stats-container">
+        <div class="stat-item">
+            <span class="stat-number">22.8M</span>
+            <span class="stat-label">Out-of-School Children</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">0%</span>
+            <span class="stat-label">Internet Required</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">96%</span>
+            <span class="stat-label">Mobile Accessibility</span>
+        </div>
+    </div>
+
+    <div class="waveform">
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+    </div>
+</section>
+
+<section class="section" id="logic">
+    <h2>Interaction Logic (FSM)</h2>
+    <div class="fsm-container">
+        <svg viewBox="0 0 800 200" width="100%">
+            <path d="M120 100 H230" style="stroke:#CCC; stroke-width:2; fill:none;" marker-end="url(#arrowhead)"/>
+            <path d="M320 100 H430" style="stroke:#CCC; stroke-width:2; fill:none;" marker-end="url(#arrowhead)"/>
+            <path d="M520 100 H630" style="stroke:#CCC; stroke-width:2; fill:none;" marker-end="url(#arrowhead)"/>
+            
+            <g class="state-node">
+                <circle cx="80" cy="100" r="40" fill="#E8EFEA" stroke="#5F8670" stroke-width="2"/>
+                <text x="80" y="105" text-anchor="middle" font-weight="bold">S0: Idle</text>
+            </g>
+            <g class="state-node">
+                <circle cx="280" cy="100" r="40" fill="#E8EFEA" stroke="#5F8670" stroke-width="2"/>
+                <text x="280" y="105" text-anchor="middle" font-weight="bold">S1: Input</text>
+            </g>
+            <g class="state-node">
+                <circle cx="480" cy="100" r="40" fill="#E8EFEA" stroke="#5F8670" stroke-width="2"/>
+                <text x="480" y="105" text-anchor="middle" font-weight="bold">S2: AI</text>
+            </g>
+            <g class="state-node">
+                <circle cx="680" cy="100" r="40" fill="#E8EFEA" stroke="#5F8670" stroke-width="2"/>
+                <text x="680" y="105" text-anchor="middle" font-weight="bold">S3: TTS</text>
+            </g>
+            <defs>
+                <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+                    <polygon points="0 0, 10 3.5, 0 7" fill="#CCC" />
+                </marker>
+            </defs>
+        </svg>
+        <p style="margin-top: 20px; font-style: italic; opacity: 0.7;">Hover over the states to visualize the deterministic transition flow.</p>
+    </div>
+</section>
+
+<section class="section" style="background: #F1F4F0;" id="tech">
+    <h2>Architecture & Workflow</h2>
+    <div class="workflow">
+        <div class="step">
+            <div class="step-icon">🎙️</div>
+            <strong>Whisper-Tiny</strong>
+            <p>Multilingual speech to text</p>
+        </div>
+        <div class="step">
+            <div class="step-icon">🧠</div>
+            <strong>Llama-3</strong>
+            <p>Offline reasoning engine</p>
+        </div>
+        <div class="step">
+            <div class="step-icon">🔊</div>
+            <strong>pyttsx3</strong>
+            <p>Local Urdu synthesis</p>
+        </div>
+        <div class="step">
+            <div class="step-icon">⚙️</div>
+            <strong>Python Host</strong>
+            <p>Substrate for local models</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="links">
+    <h2>Project Resources</h2>
+    <div class="feature-grid">
+        <a href="https://github.com/FaWaMAk963/Taleem_LineProject_Final.git" target="blank" class="card">
+            <h3>🔗 GitHub</h3>
+            <p>Explore the full Python source code and FSM logic.</p>
+            <span class="card-link">View Repository</span>
+        </a>
+        <a href="https://youtu.be/QKyYJkfSkW0" target="blank" class="card">
+            <h3>🎥 Demo Video</h3>
+            <p>Watch TaleemLine in action with real-time voice interaction.</p>
+            <span class="card-link">Watch Demo</span>
+        </a>
+        <a href="#" class="card">
+            <h3>📄 Documentation</h3>
+            <p>Read the comprehensive guide on system architecture.</p>
+            <span class="card-link">Open Docs</span>
+        </a>
+        <a href="#" class="card">
+            <h3>📊 Technical Report</h3>
+            <p>Detailed performance evaluation and methodology.</p>
+            <span class="card-link">View Report</span>
+        </a>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Educational Modes</h2>
+    <div class="feature-grid">
+        <div class="card">
+            <h3>📖 Socratic Learning</h3>
+            <p>Guiding students through critical thinking instead of simple answers.</p>
+        </div>
+        <div class="card">
+            <h3>🎮 Adaptive Games</h3>
+            <p>Voice-based engagement for younger children (Grades 1-5).</p>
+        </div>
+        <div class="card">
+            <h3>📝 Voice Testing</h3>
+            <p>Interactive assessments to track student progress over time.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="team">
+    <h2>Project Team</h2>
+    <div class="team-section">
+        <div class="member-card">
+            <strong>Fathima Warda</strong><br>CMS: 534529
+        </div>
+        <div class="member-card">
+            <strong>Azka Saqib</strong><br>CMS: 503510
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>National University of Sciences & Technology (NUST)</p>
+    <p>Theory of Automata Semester Project • 2026</p>
+</footer>
+
+</body>
+</html>
